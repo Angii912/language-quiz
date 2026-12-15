@@ -1,0 +1,807 @@
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light">
+<title>德语练习：双向介词 in 的格支配</title>
+<style>
+:root{
+--bg:#f3f5fa;
+--card:#ffffff;
+--text:#1b2433;
+--muted:#6a7488;
+--line:#e3e7f0;
+--primary:#2f6fed;
+--primary-weak:#ecf2ff;
+--ok:#1f8a4c;
+--ok-weak:#e9f7ef;
+--bad:#c9352f;
+--bad-weak:#fdeded;
+--radius:14px;
+}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0}
+body{
+background:var(--bg);
+color:var(--text);
+font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Helvetica Neue",Arial,sans-serif;
+font-size:16px;
+line-height:1.6;
+padding-bottom:calc(100px + env(safe-area-inset-bottom));
+-webkit-text-size-adjust:100%;
+-webkit-font-smoothing:antialiased;
+}
+.wrap{max-width:560px;margin:0 auto;padding:0 14px}
+[lang="ar"],.rtl{direction:rtl;unicode-bidi:isolate;text-align:right}/* ---------- 顶部 ---------- */
+header.top {
+background:linear-gradient (160deg,#2f6fed 0%,#4d88f8 100%);
+color:#fff;
+padding:16px 0 16px;
+border-radius:0 0 18px 18px;
+box-shadow:0 6px 18px rgba (47,111,237,.22);
+}
+header.top h1 {
+font-size:17.5px;
+font-weight:700;
+margin:0 0 6px;
+letter-spacing:.2px;
+}
+.goal {
+font-size:12.5px;
+line-height:1.55;
+margin:0 0 12px;
+color:rgba (255,255,255,.94);
+}
+.goal b {font-weight:700}
+.progress-row {
+display:flex;
+justify-content:space-between;
+align-items:center;
+gap:10px;
+font-size:12.5px;
+color:rgba (255,255,255,.96);
+margin-bottom:6px;
+}
+#roundTag {opacity:.85;font-size:12px}
+.bar {
+height:8px;
+border-radius:99px;
+background:rgba (255,255,255,.3);
+overflow:hidden;
+}
+.bar > i {
+display:block;
+height:100%;
+width:0;
+border-radius:99px;
+background:#fff;
+transition:width .25s ease;
+}
+
+/* ---------- 卡片 ---------- */
+.card {
+background:var (--card);
+border-radius:var (--radius);
+padding:14px;
+margin:14px 0;
+box-shadow:0 1px 2px rgba (20,30,60,.06),0 8px 20px rgba (20,30,60,.05);
+}
+.q-card {transition:box-shadow .2s ease}
+.q-card.missing {
+outline:2px solid var (--bad);
+outline-offset:2px;
+animation:pulse 1.1s ease-in-out 2;
+}
+@keyframes pulse {
+0%,100%{box-shadow:0 0 0 0 rgba (201,53,47,.35)}
+50%{box-shadow:0 0 0 7px rgba (201,53,47,.10)}
+}
+.q-head {
+display:flex;
+justify-content:space-between;
+align-items:center;
+gap:8px;
+margin-bottom:10px;
+}
+.q-num {
+font-size:12.5px;
+font-weight:700;
+color:var (--primary);
+background:var (--primary-weak);
+padding:3px 10px;
+border-radius:99px;
+}
+.status {font-size:12.5px;font-weight:700}
+.status.ok {color:var (--ok)}
+.status.bad {color:var (--bad)}
+
+.q-stem .de{
+font-size:16px;
+line-height:1.75;
+margin:0 0 6px;
+word-break:break-word;
+}
+.q-stem .zh{
+font-size:12.5px;
+line-height:1.6;
+color:var(--muted);
+margin:6px 0 0;
+}
+.note{
+font-size:12.5px;
+color:var(--muted);
+margin:0 0 4px;
+}
+.chip{
+display:inline-block;
+background:#f2f4f9;
+border:1px solid var(--line);
+border-radius:8px;
+padding:1px 8px;
+font-size:12.5px;
+color:#33405c;
+}
+.gap{
+display:inline-block;
+min-width:66px;
+border-bottom:2px solid var(--primary);
+text-align:center;
+color:var(--primary);
+font-weight:700;
+line-height:1.15;
+}
+
+/* ---------- 选项 ---------- */
+.options {display:flex;flex-direction:column;gap:9px;margin-top:12px}
+.option {
+display:flex;
+align-items:center;
+gap:10px;
+width:100%;
+text-align:left;
+background:#fff;
+border:1.5px solid var (--line);
+border-radius:12px;
+padding:12px;
+font:inherit;
+font-size:15px;
+color:var (--text);
+cursor:pointer;
+transition:border-color .15s,background .15s,transform .08s;
+-webkit-tap-highlight-color:transparent;
+}
+.option:active {transform:scale (.994)}
+.badge {
+flex:0 0 auto;
+width:22px;
+height:22px;
+border-radius:50%;
+background:#eef1f7;
+color:#5b6478;
+font-size:12px;
+font-weight:700;
+display:grid;
+place-items:center;
+}
+.option .text {flex:1 1 auto;line-height:1.5;word-break:break-word}
+.option.is-selected {border-color:var (--primary);background:var (--primary-weak)}
+.option.is-selected .badge {background:var (--primary);color:#fff}
+.option.is-correct {border-color:var (--ok);background:var (--ok-weak)}
+.option.is-correct .badge {background:var (--ok);color:#fff}
+.option.is-wrong {border-color:var (--bad);background:var (--bad-weak)}
+.option.is-wrong .badge {background:var (--bad);color:#fff}
+.option:disabled {cursor:default}
+.tag {
+margin-left:auto;
+flex:0 0 auto;
+font-size:11.5px;
+font-weight:700;
+padding:2px 7px;
+border-radius:99px;
+white-space:nowrap;
+}
+.is-correct .tag {background:var (--ok);color:#fff}
+.is-wrong .tag {background:var (--bad);color:#fff}
+
+/* ---------- 解析 ---------- */
+.explain {
+margin-top:14px;
+border-top:1px dashed var (--line);
+padding-top:12px;
+}
+.exp-title {
+font-size:13px;
+font-weight:700;
+color:#33405c;
+margin:0 0 8px;
+}
+.exp-pick {
+font-size:12.5px;
+color:var (--muted);
+margin:0 0 8px;
+}
+.exp-basis {
+font-size:13.5px;
+line-height:1.65;
+margin:0 0 10px;
+background:var (--ok-weak);
+border-left:3px solid var (--ok);
+padding:8px 10px;
+border-radius:0 8px 8px 0;
+}
+.exp-sub {
+font-size:12.5px;
+color:var (--muted);
+margin:0 0 7px;
+}
+.exp-others {list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:7px}
+.exp-others li {
+font-size:13px;
+line-height:1.6;
+color:#3c465c;
+display:flex;
+gap:8px;
+align-items:flex-start;
+}
+.exp-others .key {
+flex:0 0 auto;
+width:18px;
+height:18px;
+border-radius:50%;
+background:#eef1f7;
+color:#5b6478;
+font-size:11px;
+font-weight:700;
+display:grid;
+place-items:center;
+margin-top:2px;
+}
+
+/* ---------- 成绩卡 ---------- */
+.result {
+background:linear-gradient (135deg,#2f6fed,#5b8dfa);
+color:#fff;
+border-radius:var (--radius);
+padding:16px;
+margin:14px 0 0;
+box-shadow:0 8px 20px rgba (47,111,237,.22);
+}
+.result.perfect {
+background:linear-gradient (135deg,#1f8a4c,#38ab6b);
+box-shadow:0 8px 20px rgba (31,138,76,.24);
+}
+.result .score {margin:0;font-size:14px;font-weight:600;letter-spacing:.2px}
+.result .score b {
+font-size:30px;
+font-weight:800;
+margin:0 4px;
+vertical-align:-3px;
+}
+.result .sub {
+margin:6px 0 0;
+font-size:12.5px;
+line-height:1.6;
+color:rgba (255,255,255,.92);
+}
+
+/* ---------- 底部操作栏 ---------- */
+.actionbar {
+position:fixed;
+left:0;
+right:0;
+bottom:0;
+z-index:20;
+background:rgba (255,255,255,.97);
+backdrop-filter:blur (8px);
+-webkit-backdrop-filter:blur (8px);
+border-top:1px solid var (--line);
+padding:10px 14px calc (10px + env (safe-area-inset-bottom));
+}
+.actionbar .inner {
+max-width:560px;
+margin:0 auto;
+display:flex;
+gap:10px;
+}
+.btn {
+flex:1 1 0;
+border:none;
+border-radius:12px;
+padding:13px 10px;
+font:inherit;
+font-size:15px;
+font-weight:700;
+cursor:pointer;
+-webkit-tap-highlight-color:transparent;
+}
+.btn.primary {
+background:var (--primary);
+color:#fff;
+box-shadow:0 6px 14px rgba (47,111,237,.28);
+}
+.btn.primary:active {background:#285fd0}
+.btn.ghost {
+background:#fff;
+border:1.5px solid var (--line);
+color:#33405c;
+}
+.btn.ghost:active {background:#f5f7fc}
+.btn [hidden]{display:none}
+
+/* ---------- 提示条 ---------- */
+.alert {
+position:fixed;
+left:50%;
+transform:translateX (-50%);
+bottom:calc (86px + env (safe-area-inset-bottom));
+width:calc (100% - 28px);
+max-width:530px;
+z-index:30;
+background:#2b3145;
+color:#fff;
+font-size:13.5px;
+line-height:1.55;
+padding:11px 14px;
+border-radius:12px;
+box-shadow:0 10px 26px rgba (0,0,0,.22);
+}
+.alert [hidden]{display:none}</style>
+
+</head>
+<body><header class="top">
+<div class="wrap">
+<h1>德语练习 · 双向介词 in 的格支配</h1>
+<p class="goal">学习目标：能根据“<b>所在位置</b>”或“<b>移动目的地</b>”，为介词 <b>in</b> 选择第三格或第四格。</p>
+<div class="progress-row">
+<span id="progressText">已答 0 / 5</span>
+<span id="roundTag">全部题目</span>
+</div>
+<div class="bar"><i id="barFill"></i></div>
+</div>
+</header><main class="wrap">
+<div id="quiz"></div>
+</main><div id="alert" class="alert" role="status" aria-live="polite" hidden></div><div class="actionbar">
+<div class="inner">
+<button id="btnWrong" class="btn ghost" type="button" hidden>只练错题</button>
+<button id="btnRedo" class="btn ghost" type="button">全部重做</button>
+<button id="btnSubmit" class="btn primary" type="button">交卷</button>
+</div>
+</div><script>
+(function () {
+'use strict';
+
+var LETTERS = ['A', 'B', 'C', 'D'];
+
+/* ============================================================
+题库：5 题，每题 4 个选项，answer 为正确选项下标（0=A … 3=D）
+reasons 数组长度与 options 一致，reasons[answer] 为正确依据
+============================================================ */
+var QUESTIONS = [
+{
+id: 1,
+stem: 'Welcher Satz beschreibt eine Lage?',
+note: '',
+leadZh: '下面哪一句表示“在某个地方”（静态位置）？',
+options: [
+'Ich trage den Koffer in die Wohnung.',
+'Die Kinder spielen in der Küche.',
+'Wir fahren in den Zoo.',
+'Sie geht in die Schule.'
+],
+answer: 1,
+reasons: [
+'tragen 表示“搬、提”的移动过程，回答 Wohin?（去哪里），应为 in die Wohnung（第四格）。',
+'spielen 是静态动词，句子回答 Wo?（在哪里），介词 in 后接第三格：die Küche → in der Küche。',
+'fahren 表示移动方向，in den Zoo（第四格）说的是“去动物园”。',
+'gehen 表示移动，in die Schule（第四格）是“去学校”，描述的不是位置。'
+]
+},
+{
+id: 2,
+stem: '„Wohin stellst du die Flasche?“ — „<span class="gap">___</span> .“',
+note: 'der Kühlschrank',
+leadZh: '“你把瓶子放到哪儿？”',
+options: [
+'In dem Kühlschrank.',
+'Im Kühlschrank.',
+'In der Kühlschrank.',
+'In den Kühlschrank.'
+],
+answer: 3,
+reasons: [
+'in dem Kühlschrank 是第三格，回答的是 Wo?（在冰箱里），与问句 Wohin 不符。',
+'im = in dem，同样是第三格，只能表示位置，不能回答 Wohin。',
+'Kühlschrank 是阳性名词，第三格用 dem、第四格用 den；in der 的冠词形式不成立。',
+'Wohin + stellen 表示移动方向，介词 in 后接第四格；der Kühlschrank 是阳性，第四格冠词为 den → in den Kühlschrank。'
+]
+},
+{
+id: 3,
+stem: 'Es ist sieben Uhr morgens. „Wo ist Tim?“ — „Er ist noch <span class="gap">___</span> .“',
+note: 'das Bett',
+leadZh: '早上七点。“蒂姆在哪儿？”“他还躺在床上。”',
+options: [
+'im Bett',
+'ins Bett',
+'in der Bett',
+'in den Bett'
+],
+answer: 0,
+reasons: [
+'ist noch ... 描述的是状态和位置，回答 Wo?，用第三格：das Bett → in dem Bett，日常缩写成 im Bett。',
+'ins Bett = in das Bett，是第四格，只表示方向（ins Bett gehen 上床去），与 „ist noch“ 的状态描述矛盾。',
+'Bett 是中性名词 das Bett，第三格冠词应为 dem，in der 的性和格都不对。',
+'in den 是阳性第四格的形式，Bett 是中性名词，冠词和格都不成立。'
+]
+},
+{
+id: 4,
+stem: 'Der Kühlschrank ist leer. Ich nehme den Einkaufszettel und gehe schnell <span class="gap">___</span> .',
+note: 'der Supermarkt',
+leadZh: '冰箱空了。我拿上购物清单，赶紧去一趟超市。',
+options: [
+'im Supermarkt',
+'in der Supermarkt',
+'in den Supermarkt',
+'ins Supermarkt'
+],
+answer: 2,
+reasons: [
+'im Supermarkt 是第三格，只说“在超市里”，如 Ich arbeite im Supermarkt，与 gehen 的方向义不符。',
+'Supermarkt 是阳性名词，第三格为 dem、第四格为 den，in der 冠词错误。',
+'gehen 表示朝某处移动，回答 Wohin?，用第四格；der Supermarkt 是阳性，第四格冠词为 den → in den Supermarkt。',
+'ins = in das，只用于中性名词；Supermarkt 是阳性，不能缩写成 ins。'
+]
+},
+{
+id: 5,
+stem: 'Winterferien. „Wohin fahrt ihr in den Ferien?“ — „Wir fahren <span class="gap">___</span> , wandern jeden Tag und wohnen in einer kleinen Hütte.“',
+note: 'die Berge (Pl.)',
+leadZh: '寒假。“假期你们去哪儿？”“我们去山里，每天徒步，住在一间小木屋里。”',
+options: [
+'in den Bergen',
+'in die Berge',
+'in der Berge',
+'in dem Berg'
+],
+answer: 1,
+reasons: [
+'in den Bergen 是复数第三格，表示“在山里”的位置，如 Wir wandern in den Bergen；这里问的是去哪里，需要方向格。',
+'fahren 表示移动方向，回答 Wohin?，用第四格；复数 die Berge 的第四格仍是 die Berge → in die Berge。',
+'复数第三格是 den，不是 der，in der Berge 冠词形式错误。',
+'in dem Berg 是单数第三格；题干说的是连成一片的山区（复数 die Berge），数和格都不对。'
+]
+}
+];
+
+/* ---------- 状态 ---------- */
+var state = {
+round: QUESTIONS.map(function (q) { return q.id; }), // 本轮题目 id
+answers: {},   // qid -> 选项下标
+submitted: false,
+score: 0
+};
+
+/* ---------- DOM ---------- */
+var quizEl = document.getElementById('quiz');
+var alertEl = document.getElementById('alert');
+var progressTextEl = document.getElementById('progressText');
+var roundTagEl = document.getElementById('roundTag');
+var barFillEl = document.getElementById('barFill');
+var btnSubmit = document.getElementById('btnSubmit');
+var btnWrong = document.getElementById('btnWrong');
+var btnRedo = document.getElementById('btnRedo');
+
+var alertTimer = null;
+
+/* ---------- 工具 ---------- */
+function getQ(id) {
+for (var i = 0; i < QUESTIONS.length; i++) {
+if (QUESTIONS[i].id === id) return QUESTIONS[i];
+}
+return null;
+}
+
+function showAlert(msg) {
+alertEl.textContent = msg;
+alertEl.hidden = false;
+if (alertTimer) clearTimeout(alertTimer);
+alertTimer = setTimeout(hideAlert, 6000);
+}
+
+function hideAlert() {
+alertEl.hidden = true;
+if (alertTimer) {
+clearTimeout(alertTimer);
+alertTimer = null;
+}
+}
+
+/* ---------- 渲染：顶部进度 ---------- */
+function renderHeader() {
+var total = state.round.length;
+var answered = state.round.filter(function (id) {
+return state.answers[id] !== undefined;
+}).length;
+
+progressTextEl.textContent = '已答 ' + answered + ' / ' + total;
+roundTagEl.textContent = (total === QUESTIONS.length)
+? '全部题目'
+: '只练错题 · 本轮 ' + total + ' 题';
+barFillEl.style.width = (total ? (answered / total * 100) : 0) + '%';
+}
+
+/* ---------- 渲染：成绩卡 ---------- */
+function buildResult() {
+var total = state.round.length;
+var perfect = state.score === total;
+var isWrongRound = total !== QUESTIONS.length;
+
+var div = document.createElement('section');
+div.className = 'result' + (perfect ? ' perfect' : '');
+div.innerHTML =
+'<p class="score">本轮得分 <b>' + state.score + '</b> / ' + total + '</p>' +
+'<p class="sub">每题 1 分，本轮共 ' + total + ' 题' +
+(isWrongRound ? '（只包含上一轮答错的题目）' : '') + '。' +
+(perfect ? ' 全部答对，做得很稳！' : ' 下面是逐题解析，先看“正确依据”，再看干扰项错在哪里。') +
+'</p>';
+return div;
+}
+
+/* ---------- 渲染：单题解析 ---------- */
+function buildExplain(q, selected) {
+var box = document.createElement('div');
+box.className = 'explain';
+
+var html = '<p class="exp-title">解析</p>';
+
+if (selected !== undefined && selected !== q.answer) {
+html += '<p class="exp-pick">你的选择：' + LETTERS[selected] +
+'；正确答案：' + LETTERS[q.answer] + '</p>';
+}
+
+html += '<p class="exp-basis"><strong>正确依据：</strong>' + q.reasons[q.answer] + '</p>';
+html += '<p class="exp-sub">其余选项为什么不行</p><ul class="exp-others">';
+
+for (var i = 0; i < q.options.length; i++) {
+if (i === q.answer) continue;
+html += '<li><span class="key">' + LETTERS[i] + '</span><span>' + q.reasons[i] + '</span></li>';
+}
+
+html += '</ul>';
+box.innerHTML = html;
+return box;
+}
+
+/* ---------- 渲染：单题卡 ---------- */
+function buildCard(q) {
+var selected = state.answers[q.id];
+var isRight = state.submitted && selected === q.answer;
+
+var card = document.createElement('section');
+card.className = 'q-card card';
+card.id = 'q-' + q.id;
+
+// 题头
+var head = document.createElement('div');
+head.className = 'q-head';
+head.innerHTML = '<span class="q-num">第 ' + q.id + ' 题</span>' +
+(state.submitted
+? '<span class="status ' + (isRight ? 'ok' : 'bad') + '">' + (isRight ? '✓ 答对' : '✗ 答错') + '</span>'
+: '');
+card.appendChild(head);
+
+// 题干
+var stem = document.createElement('div');
+stem.className = 'q-stem';
+stem.innerHTML = '<p class="de" lang="de">' + q.stem + '</p>' +
+(q.note ? '<p class="note">词库：<span class="chip" lang="de">' + q.note + '</span></p>' : '') +
+(q.leadZh ? '<p class="zh">' + q.leadZh + '</p>' : '');
+card.appendChild(stem);
+
+// 选项
+var options = document.createElement('div');
+options.className = 'options';
+
+q.options.forEach(function (text, i) {
+var btn = document.createElement('button');
+btn.type = 'button';
+btn.dataset.qid = q.id;
+btn.dataset.idx = i;
+
+var cls = 'option';
+if (i === selected) cls += ' is-selected';
+if (state.submitted && i === q.answer) cls += ' is-correct';
+if (state.submitted && i === selected && i !== q.answer) cls += ' is-wrong';
+btn.className = cls;
+
+btn.disabled = state.submitted;
+btn.setAttribute('aria-pressed', i === selected ? 'true' : 'false');
+
+var tag = '';
+if (state.submitted) {
+if (i === q.answer && i === selected) tag = '你的选择 · 正确';
+else if (i === q.answer) tag = '正确答案';
+else if (i === selected) tag = '你的选择';
+}
+
+btn.innerHTML = '<span class="badge">' + LETTERS[i] + '</span>' +
+'<span class="text" lang="de">' + text + '</span>' +
+(tag ? '<span class="tag">' + tag + '</span>' : '');
+
+options.appendChild(btn);
+});
+
+card.appendChild(options);
+
+// 解析（仅交卷后）
+if (state.submitted) {
+card.appendChild(buildExplain(q, selected));
+}
+
+return card;
+}
+
+/* ---------- 渲染：整体 ---------- */
+function renderQuiz() {
+quizEl.innerHTML = '';
+if (state.submitted) quizEl.appendChild(buildResult());
+state.round.forEach(function (id) {
+var q = getQ(id);
+if (q) quizEl.appendChild(buildCard(q));
+});
+}
+
+function renderActions() {
+if (!state.submitted) {
+btnSubmit.hidden = false;
+btnWrong.hidden = true;
+btnRedo.hidden = false;
+return;
+}
+
+btnSubmit.hidden = true;
+btnRedo.hidden = false;
+
+var wrongCount = state.round.filter(function (id) {
+return state.answers[id] !== getQ(id).answer;
+}).length;
+
+if (wrongCount === 0) {
+btnWrong.hidden = true;
+} else {
+btnWrong.hidden = false;
+btnWrong.textContent = '只练错题（' + wrongCount + '）';
+}
+}
+
+function render() {
+renderHeader();
+renderQuiz();
+renderActions();
+}
+
+/* ---------- 交互：选择选项 ---------- */
+function onOptionClick(e) {
+var btn = e.target.closest ? e.target.closest('.option') : null;
+if (!btn || state.submitted) return;
+
+var qid = Number(btn.dataset.qid);
+var idx = Number(btn.dataset.idx);
+
+state.answers[qid] = idx;
+
+var card = document.getElementById('q-' + qid);
+if (card) {
+card.classList.remove('missing');
+var btns = card.querySelectorAll('.option');
+for (var i = 0; i < btns.length; i++) {
+var b = btns[i];
+var bi = Number(b.dataset.idx);
+if (bi === idx) {
+b.classList.add('is-selected');
+b.setAttribute('aria-pressed', 'true');
+} else {
+b.classList.remove('is-selected');
+b.setAttribute('aria-pressed', 'false');
+}
+}
+}
+
+renderHeader();
+
+if (!document.querySelector('.q-card.missing')) hideAlert();
+}
+
+/* ---------- 交互：交卷 ---------- */
+function handleSubmit() {
+var missing = state.round.filter(function (id) {
+return state.answers[id] === undefined;
+});
+
+if (missing.length > 0) {
+state.round.forEach(function (id) {
+var c = document.getElementById('q-' + id);
+if (!c) return;
+if (state.answers[id] === undefined) c.classList.add('missing');
+else c.classList.remove('missing');
+});
+
+var list = missing.map(function (id) { return '第 ' + id + ' 题'; }).join('、');
+showAlert('还有 ' + missing.length + ' 题没有作答：' + list + '。请补答后再交卷。');
+
+var first = document.getElementById('q-' + missing[0]);
+if (first && first.scrollIntoView) {
+first.scrollIntoView({ behavior: 'smooth', block: 'center' });
+}
+return;
+}
+
+state.score = state.round.filter(function (id) {
+return state.answers[id] === getQ(id).answer;
+}).length;
+
+state.submitted = true;
+hideAlert();
+render();
+
+requestAnimationFrame(function () {
+var top = quizEl.firstElementChild;
+if (top && top.scrollIntoView) {
+top.scrollIntoView({ behavior: 'smooth', block: 'start' });
+}
+});
+}
+
+/* ---------- 交互：只练错题 ---------- */
+function startWrongRound() {
+var ids = state.round.filter(function (id) {
+return state.answers[id] !== getQ(id).answer;
+});
+if (ids.length === 0) return;
+
+state.round = ids.slice();
+state.answers = {};
+state.submitted = false;
+state.score = 0;
+hideAlert();
+render();
+
+requestAnimationFrame(function () {
+quizEl.scrollIntoView({ behavior: 'smooth', block: 'start' });
+});
+}
+
+/* ---------- 交互：全部重做 ---------- */
+function redoAll() {
+state.round = QUESTIONS.map(function (q) { return q.id; });
+state.answers = {};
+state.submitted = false;
+state.score = 0;
+hideAlert();
+render();
+window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+/* ---------- 数据自检（不影响页面） ---------- */
+QUESTIONS.forEach(function (q) {
+var ok = q.options.length === 4 &&
+q.reasons.length === 4 &&
+typeof q.answer === 'number' &&
+q.answer >= 0 && q.answer <= 3;
+if (!ok && typeof console !== 'undefined' && console.error) {
+console.error('题目数据有误：第 ' + q.id + ' 题');
+}
+});
+
+/* ---------- 绑定事件 ---------- */
+quizEl.addEventListener('click', onOptionClick);
+btnSubmit.addEventListener('click', handleSubmit);
+btnWrong.addEventListener('click', startWrongRound);
+btnRedo.addEventListener('click', redoAll);
+
+/* ---------- 启动 ---------- */
+render();
+})();
+</script></body>
+</html>
